@@ -19,6 +19,7 @@ In this project, I implemented and compared two popular medical image segmentati
 **Key Takeaways:**
 * Both models achieved strong segmentation accuracy (~88% Dice similarity) despite the relatively small dataset size.
 * **UNet++** converged faster in early epochs (reaching `0.8026` Dice by Epoch 3) and achieved a lower overall training loss (`0.1358`), while standard **U-Net** slightly edged out in peak validation Dice (`0.8807`) within 15 epochs.
+* **Error Analysis:** In qualitative testing, UNet++ detected a minor false-positive artifact caused by specular light reflection on the tissue surface, which can be effectively filtered out using morphological post-processing (`cv2.MORPH_OPEN`).
 
 ## Visual Comparison
 Below is a side-by-side comparison of the original image, the ground truth mask, and the predictions from both models:
